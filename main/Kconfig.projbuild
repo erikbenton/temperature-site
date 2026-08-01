@@ -9,3 +9,17 @@ config WIFI_PASSWORD
     default "no password"
 
 endmenu
+
+menu "Site Configuration"
+
+config HOST_SITE_NAME
+    string "Enter URL to connect"
+    default "temperature-site32"
+    help
+        "There should be no spaces and avoid using underscores and slashes"
+
+config HOST_INSTANCE_NAME
+    string "Enter an instance name for the site"
+    default "Temperature Site"
+
+endmenu
