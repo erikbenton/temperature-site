@@ -33,8 +33,14 @@ function App() {
         setWsConnected(true);
       }
     }
-    socket.onerror = (err) => console.error(err);
-    socket.onclose = (event) => console.log(event);
+    socket.onerror = (err) => {
+      setWsConnected(false);
+      console.error(err);
+    };
+    socket.onclose = (event) => {
+      setWsConnected(false);
+      console.log(event);
+    };
   }
 
   useEffect(() => {
